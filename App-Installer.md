@@ -15,3 +15,4 @@ The `app-install-config.json` file has 3 objects inside, and each one contains a
   - `requires-admin`
   - `app-alias`
   - `script-path`
+  - `installation-path`

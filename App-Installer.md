@@ -1,18 +1,26 @@
 ## Json Config Format
 The `app-install-config.json` file has 3 objects inside, and each one contains a collection of configs to install apps using different approaches:
 - `winget-packages`: Collection of app configs installed using `winget`.
-  - `package-id`*[string]*:
-  - `package-alias`*[string]*:
-  - `silent`*[bool]*:
-  - `location`*[string]* **(optional)**:
-  - `package-extra-parameters`*[string]* **(optional)**:
-  - `post-install-script-path`*[string]* **(optional)**:
-  - `post-install-script-requires-admin`*[bool]* **(optional)**:
+  - `enabled`*[bool]*: If the package must be installed.
+  - `category`*[string]* **('dev', 'os', or 'personal')**: Installer category to sort the installers in batches.
+  - `package-id`*[string]*: `winget` package ID.
+  - `package-alias`*[string]*: Package alias used in the GUI.
+  - `silent`*[bool]*: If the package must be installed without a wizard, silent mode.
+  - `location`*[string]* **(optional)**: Path where the package will be installed.
+  - `package-extra-parameters`*[string]* **(optional)**: Extra parameters to the `winget` command.
+  - `post-install-script-path`*[string]* **(optional)**: Path of a script to execute after the installation is completed.
+  - `post-install-script-requires-admin`*[bool]* **(optional)**: If the script to execute after installation must be executed as Admin or User.
 - `win-store-installers`
-  - `app-id`
-  - `app-alias`
+  - `enabled`*[bool]*: If the package must be installed.
+  - `category`*[string]* **('dev', 'os', or 'personal')**: Installer category to sort the installers in batches.
+  - `app-id`*[string]*: `winget` Windows Store package ID.
+  - `app-alias`*[string]*: Package alias used in the GUI.
+  - `post-install-script-path`*[string]* **(optional)**: Path of a script to execute after the installation is completed.
+  - `post-install-script-requires-admin`*[bool]* **(optional)**: If the script to execute after installation must be executed as Admin or User.
 - `standalone-installers`
-  - `requires-admin`
-  - `app-alias`
-  - `script-path`
-  - `installation-path`
+  - `enabled`*[bool]*: If the installer must be installed.
+  - `category`*[string]* **('dev', 'os', or 'personal')**: Installer category to sort the installers in batches.
+  - `requires-admin`*[bool]*: If the script must be executed as Admin or User.
+  - `app-alias`*[string]*: Package alias used in the GUI.
+  - `script-path`*[string]*: Path of the installer script.
+  - `installation-path`*[string]* **(optional)**: Parameter passed into the installer script.

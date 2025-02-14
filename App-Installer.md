@@ -1,6 +1,6 @@
 ## Json Config Format
 The `app-install-config.json` file has 3 objects inside, and each one contains a collection of configs to install apps using different approaches:
-- `winget-packages`: Collection of app configs installed using `winget`.
+- `winget-packages`*[array]*: Collection of app configs to install using `winget`.
   - `enabled`*[bool]*: If the package must be installed.
   - `category`*[string]* **('dev', 'os', or 'personal')**: Installer category to sort the installers in batches.
   - `package-id`*[string]*: `winget` package ID.
@@ -10,14 +10,14 @@ The `app-install-config.json` file has 3 objects inside, and each one contains a
   - `package-extra-parameters`*[string]* **(optional)**: Extra parameters to the `winget` command.
   - `post-install-script-path`*[string]* **(optional)**: Path of a script to execute after the installation is completed.
   - `post-install-script-requires-admin`*[bool]* **(optional)**: If the script to execute after installation must be executed as Admin or User.
-- `win-store-installers`
+- `win-store-installers`*[array]*: Collection of app configs to install from Windows Store using `winget`.
   - `enabled`*[bool]*: If the package must be installed.
   - `category`*[string]* **('dev', 'os', or 'personal')**: Installer category to sort the installers in batches.
   - `app-id`*[string]*: `winget` Windows Store package ID.
   - `app-alias`*[string]*: Package alias used in the GUI.
   - `post-install-script-path`*[string]* **(optional)**: Path of a script to execute after the installation is completed.
   - `post-install-script-requires-admin`*[bool]* **(optional)**: If the script to execute after installation must be executed as Admin or User.
-- `standalone-installers`
+- `standalone-installers`*[array]*: Collection of app configs to install using standalone executables.
   - `enabled`*[bool]*: If the installer must be installed.
   - `category`*[string]* **('dev', 'os', or 'personal')**: Installer category to sort the installers in batches.
   - `requires-admin`*[bool]*: If the script must be executed as Admin or User.
